@@ -4,9 +4,16 @@
 #include "Thief.h"
 #include "Archer.h"
 #include "Magician.h"
+#include "Monster.h"
 
 //#include "PrintGuid.h"
 //#include "UserData.h"
+
+int main();
+
+void printAttack(string hitter,int damage);
+void printWin(string monster, string itemName);
+void printLose(string loser);
 
 int main()
 {
@@ -27,6 +34,8 @@ int main()
 
 	//Player
 	Player* player = nullptr;
+
+#pragma region START LINE
 
 	//-------------START LINE--------------------
 
@@ -72,6 +81,10 @@ int main()
 	cout << "HP :" << stat[0] << "    " << "MP :" << stat[1] << endl;
 	cout << "Attack :" << stat[2] << "    " << "Defence :" << stat[3] << endl;
 	cout << "===========================================" << endl;
+
+
+#pragma endregion
+#pragma region STATE MANAGEMENT
 
 	//-------------STATE MANAGEMENT--------------------
 	while (!isGameStart)
@@ -165,10 +178,61 @@ int main()
 	default:
 		break;
 	}
-	player->attack();
 	player->printPlayerStatus();
 
+
+#pragma endregion
+
+
+	bool turn = true;
+
+	Monster* monster = new Monster();
+	cout << "Battle Start ! " << player->printName() << " VS " << monster->getName() << endl;
+
+	while (player->getHP() > 0 && monster->getHP() > 0)
+	{
+		// Player
+		if (turn)
+		{
+			printAttack(monster->getName(), player->attack(monster));
+			turn = false;
+		}
+		// Monster
+		else
+		{
+			printAttack(player->printName(), monster->attack(player));
+			turn = true;
+		}
+		cout << endl;
+		cout << "===========================================" << endl;
+	}
+
+	if (player->getHP() > 0)
+	{
+		printWin(monster->getName(), monster->getDropItemName());
+	}
+	else
+	{
+		printLose(player->printName());
+	}
 
 	delete player;
 	return 0;
 }	
+
+
+void printAttack(string hitter, int damage) 
+{
+	cout << damage << "damage to " + hitter + "!" << endl;
+}
+
+void printWin(string monster, string itemName)
+{
+	cout << "★ Vitory!" << endl;
+	cout << "-> Got : " +itemName  << endl;
+	cout << "(Will be saved to inventory in the next STEP)" << endl;
+}
+void printLose(string loser)
+{
+	cout << " Lose!!!" + loser << endl;
+}

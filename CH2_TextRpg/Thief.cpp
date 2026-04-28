@@ -1,8 +1,8 @@
 #include "pch.h"
 #include "Thief.h"
-#include "Player.h"
 
-void Thief::attack()
+int Thief::attack(Monster* monster)
 {
 	cout << "*Knife Slash" << endl;
+	return Player::attack(monster);
 }

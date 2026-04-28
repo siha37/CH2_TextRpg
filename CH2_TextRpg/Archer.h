@@ -11,6 +11,6 @@ public:
 		power += pStat;
 	}
 
-	virtual void attack() override;
+	int attack(Monster* monster) override;
 };
 

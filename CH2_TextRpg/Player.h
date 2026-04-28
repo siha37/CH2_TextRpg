@@ -1,4 +1,7 @@
 #pragma once
+#include "Monster.h"
+
+class Monster;
 class Player
 {
 public:
@@ -7,11 +10,21 @@ public:
 	virtual ~Player() {}
 
 
-	virtual void attack() = 0;
+	virtual int attack(Monster* monster);
 
 
 	void printPlayerStatus();
+	string printName();
 
+	int getLevel();
+	int getHP();
+	int getMP();
+	int getPower();
+	int getDefence();
+
+	void setLevel(int _level);
+	void setHP(int _hp);
+	void setMP(int _mp);
 
 protected:
 	const int pStat = 30;

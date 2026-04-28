@@ -1,8 +1,8 @@
 #include "pch.h"
 #include "Magician.h"
-#include "Player.h"
 
-void Magician::attack()
+int Magician::attack(Monster* monster)
 {
 	cout << "* Fires a fireball!" << endl;
+	return Player::attack(monster);
 }
