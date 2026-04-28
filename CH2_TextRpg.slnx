@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="CH2_TextRpg/CH2_TextRpg.vcxproj" />
+  <Project Path="CH2_TextRpg/CH2_TextRpg.vcxproj" Id="c71060a8-a184-4c48-b878-2d85e83309c7" />
 </Solution>
