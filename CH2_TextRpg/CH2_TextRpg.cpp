@@ -15,10 +15,35 @@ int main()
 	cout << "Enter your hero's name : ";
 	cin >> name;
 	cout << "\n";
-	cout << "Enter HP and MP: ";
-	cin >> stat[0] >> stat[1];
-	cout << "Enter Attack and Defense: ";
-	cin >> stat[2] >> stat[3];
+
+	while (true)
+	{
+		cout << "Enter HP and MP: ";
+		cin >> stat[0] >> stat[1];
+
+		if (stat[0] > 50 && stat[1] > 50)
+		{
+			break;
+		}
+		else
+		{
+			cout << "HP or MP is too low. Try again" << endl;
+		}
+	}
+
+	while (true)
+	{
+		cout << "Enter Attack and Defense: ";
+		cin >> stat[2] >> stat[3];
+		if (stat[2] > 50 && stat[3] > 50)
+		{
+			break;
+		}
+		else
+		{
+			cout << "Attack or Defense is too low. Try again" << endl;
+		}
+	}
 	cout << "\n";
 	cout << "===========================================" << endl;
 	cout << "    " << name << "'s Stats" << endl;
