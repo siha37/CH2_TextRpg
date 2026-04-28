@@ -1,13 +1,25 @@
 #include "pch.h"
-#include "PrintGuid.h"
-#include "UserData.h"
+//#include "PrintGuid.h"
+//#include "UserData.h"
 
 int main()
 {
 	const int SIZE = 4;
+
+	//UserData
 	string name;
 	int stat[SIZE] = { 0 };
 
+	//Input
+	short inputNumber =0;
+
+	//Flag
+	bool isGameStart = false;
+
+	//Item
+	int HPPotion = 5,MPPotion = 5;
+
+	//-------------START LINE--------------------
 
 	cout << "===========================================" << endl;
 	cout << "========[ Dungeon Escape Text RPG ]========" << endl;
@@ -51,4 +63,66 @@ int main()
 	cout << "HP :" << stat[0] << "    " << "MP :" << stat[1] << endl;
 	cout << "Attack :" << stat[2] << "    " << "Defence :" << stat[3] << endl;
 	cout << "===========================================" << endl;
-}
+
+	//-------------STATE MANAGEMENT--------------------
+	while (!isGameStart)
+	{
+		cout << "\n";
+		cout << "\033[32m* You received " << HPPotion << " HP Potions and " << MPPotion <<" MP Potions." << endl;
+		cout << "===========================================" << endl;
+		cout << "< Character Upgrade >\n1. HP UP    2. MP UP    3. Attack x2\n4. Defense x2  5. Show Stats  0. Start Game" << endl;
+		cout << "===========================================\033[0m" << endl;
+		cout << "Choose: ";
+		cin >> inputNumber;
+		cout << "\n";
+
+		switch (inputNumber)
+		{
+		case 1:
+			if(HPPotion > 0)
+			{
+				stat[0] += 20;
+				HPPotion--;
+				cout << "* HP increased by 20. (HP Potion used: " << HPPotion << " left)" << endl;
+			}
+			else
+			{
+				cout << "* HP Potion Empty" << endl;
+			}
+			break;
+		case 2:
+			if (MPPotion > 0)
+			{
+				stat[1] += 20;
+				MPPotion--;
+				cout << "* MP increased by 20. (MP Potion used: " << MPPotion << " left)" << endl;
+			}
+			else
+			{
+				cout << "* MP Potion Empty" << endl;
+			}
+			break;
+		case 3:
+			stat[3] *= 2;
+			cout << "* Attack increased by 2 mutiply" << endl;
+			break;
+		case 4:
+			stat[3] *= 2;
+			cout << "* Defence increased by 2 mutiply" << endl;
+			break;
+		case 5:
+			cout << "\n";
+			cout << "===========================================" << endl;
+			cout << "    " << name << "'s Stats" << endl;
+			cout << "===========================================" << endl;
+			cout << "HP :" << stat[0] << "    " << "MP :" << stat[1] << endl;
+			cout << "Attack :" << stat[2] << "    " << "Defence :" << stat[3] << endl;
+			cout << "===========================================" << endl;
+			break;
+		case 0:
+			isGameStart = true;
+			cout << "Game Start" << endl;
+			break;
+		}
+	}
+}	
