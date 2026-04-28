@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="CH2_TextRpg/CH2_TextRpg.vcxproj" />
+</Solution>
