@@ -5,10 +5,6 @@
       <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
       <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
-    <Filter Include="Header Files">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
-    </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
@@ -25,6 +21,9 @@
     <Filter Include="Source Files\2. Print">
       <UniqueIdentifier>{958bf4de-05ae-49f6-ba1e-6cc5d3d28829}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\3. Character">
+      <UniqueIdentifier>{f4871ce9-03bc-444a-b6bf-d06196bf828d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -39,6 +38,21 @@
     <ClCompile Include="UserData.cpp">
       <Filter>Source Files\1. UserData</Filter>
     </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>Source Files\3. Character</Filter>
+    </ClCompile>
+    <ClCompile Include="Warrior.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Magician.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Thief.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Archer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -49,6 +63,24 @@
     </ClInclude>
     <ClInclude Include="UserData.h">
       <Filter>Source Files\1. UserData</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>Source Files\3. Character</Filter>
+    </ClInclude>
+    <ClInclude Include="Warrior.h">
+      <Filter>Source Files\3. Character</Filter>
+    </ClInclude>
+    <ClInclude Include="Archer.h">
+      <Filter>Source Files\3. Character</Filter>
+    </ClInclude>
+    <ClInclude Include="Magician.h">
+      <Filter>Source Files\3. Character</Filter>
+    </ClInclude>
+    <ClInclude Include="Thief.h">
+      <Filter>Source Files\3. Character</Filter>
+    </ClInclude>
+    <ClInclude Include="Enums.h">
+      <Filter>Source Files\99. Header</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

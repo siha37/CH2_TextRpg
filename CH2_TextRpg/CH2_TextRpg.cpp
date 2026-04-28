@@ -1,4 +1,10 @@
 #include "pch.h"
+#include "Player.h"
+#include "Warrior.h"
+#include "Thief.h"
+#include "Archer.h"
+#include "Magician.h"
+
 //#include "PrintGuid.h"
 //#include "UserData.h"
 
@@ -18,6 +24,9 @@ int main()
 
 	//Item
 	int HPPotion = 5,MPPotion = 5;
+
+	//Player
+	Player* player = nullptr;
 
 	//-------------START LINE--------------------
 
@@ -123,6 +132,43 @@ int main()
 			isGameStart = true;
 			cout << "Game Start" << endl;
 			break;
+		default:
+			break;
 		}
 	}
+
+	Jobs job = Jobs::None;
+	int jobNum = 0;
+
+	cout << "< Job Selection >" << endl;
+	cout << name << ", choose your job!" << endl;
+	cout << "1. Warrior   2. Mage   3. Rogue   4. Archer" << endl;
+	cout << "===========================================" << endl;
+	cout << "Choose: ";
+	cin >> jobNum;
+	job = (Jobs)jobNum;
+
+	switch (job)
+	{
+	case Jobs::Warrior:
+		player = new Warrior(name, stat[0], stat[1], stat[2], stat[3]);
+		break;
+	case Jobs::Mage:
+		player = new Magician(name, stat[0], stat[1], stat[2], stat[3]);
+		break;
+	case Jobs::Rogue:
+		player = new Thief(name, stat[0], stat[1], stat[2], stat[3]);
+		break;
+	case Jobs::Archer:
+		player = new Archer(name, stat[0], stat[1], stat[2], stat[3]);
+		break;
+	default:
+		break;
+	}
+	player->attack();
+	player->printPlayerStatus();
+
+
+	delete player;
+	return 0;
 }	
