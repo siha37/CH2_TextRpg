@@ -129,8 +129,10 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AlchemyWorkshop.cpp" />
     <ClCompile Include="Archer.cpp" />
     <ClCompile Include="CH2_TextRpg.cpp" />
+    <ClInclude Include="AlchemyWorkshop.h" />
     <ClInclude Include="Enums.h" />
     <ClCompile Include="Magician.cpp" />
     <ClCompile Include="Monster.cpp" />

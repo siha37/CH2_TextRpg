@@ -17,6 +17,7 @@ public:
 	static void PrintItemEmpty(string ItemName);
 	static void PrintItemGet(string ItemName, int amount);
 	static void PrintInventory(vector<Item> inventory);
+	static void PrintPotionShop();
 
 	static string InputName();
 	static int* InputStats(int* stat);

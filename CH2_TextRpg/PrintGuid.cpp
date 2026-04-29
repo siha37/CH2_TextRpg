@@ -39,6 +39,7 @@ void PrintGuid::PrintMainMenu()
 	cout << "\n\n=== Main Menu ===" << endl;
 	cout << "1. Enter Dungeon" << endl;
 	cout << "2. Check Inventory" << endl;
+	cout << "3. Potion Shop" << endl;
 	cout << "0. Quit" << endl;
 }
 
@@ -99,6 +100,8 @@ void PrintGuid::PrintPotionShop()
 	cout << "2. Search by potion name" << endl;
 	cout << "3. Search by ingredient" << endl;
 	cout << "0. Go back" << endl;
+
+
 }
 
 

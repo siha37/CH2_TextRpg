@@ -5,6 +5,7 @@
 #include "Archer.h"
 #include "Magician.h"
 #include "Monster.h"
+#include "AlchemyWorkshop.h"
 #include "PrintGuid.h"
 
 
@@ -25,6 +26,7 @@ int main()
 	//Item
 	int HPPotion = 5, MPPotion = 5;
 	vector<Item> inventory;
+	AlchemyWorkshop potionShop;
 
 	//Player
 	Player* player = nullptr;
@@ -134,7 +136,7 @@ int main()
 	while (isGameStart)
 	{
 		bool turn = true;
-
+		string itemname ="";
 		switch (gameState)
 		{
 		case GameState::Battle:
@@ -216,7 +218,33 @@ int main()
 #pragma endregion
 			break;
 		case GameState::PotionShop:
+#pragma region PotionShop
+
 			PrintGuid::PrintPotionShop();
+			inputNumber = PrintGuid::InputNum();
+			
+			switch (inputNumber)
+			{
+			case 1:
+				potionShop.AllFindRecipe();
+				break;
+			case 2:
+				cout << "Search potion name: ";
+				cin >> itemname;
+				potionShop.FindRecipeByPotionName(itemname);
+				break;
+			case 3:
+				cout << "Search ingredient: ";
+				cin >> itemname;
+				potionShop.FindRecipeByMaterialName(itemname);
+				break;
+			case 4:
+				gameState = GameState::MainMenu;
+				break;
+			}
+
+#pragma endregion
+
 
 			break;
 		default:
