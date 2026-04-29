@@ -5,15 +5,8 @@
 #include "Archer.h"
 #include "Magician.h"
 #include "Monster.h"
+#include "PrintGuid.h"
 
-//#include "PrintGuid.h"
-//#include "UserData.h"
-
-int main();
-
-void printAttack(string hitter,int damage);
-void printWin(string monster, string itemName);
-void printLose(string loser);
 
 int main()
 {
@@ -24,92 +17,52 @@ int main()
 	int stat[SIZE] = { 0 };
 
 	//Input
-	short inputNumber =0;
+	short inputNumber = 0;
 
 	//Flag
 	bool isGameStart = false;
 
 	//Item
-	int HPPotion = 5,MPPotion = 5;
+	int HPPotion = 5, MPPotion = 5;
+	vector<Item> inventory;
 
 	//Player
 	Player* player = nullptr;
+
+	GameState gameState = GameState::Enter;
 
 #pragma region START LINE
 
 	//-------------START LINE--------------------
 
-	cout << "===========================================" << endl;
-	cout << "========[ Dungeon Escape Text RPG ]========" << endl;
-	cout << "===========================================" << endl;
-	cout << "Enter your hero's name : ";
-	cin >> name;
-	cout << "\n";
-
-	while (true)
-	{
-		cout << "Enter HP and MP: ";
-		cin >> stat[0] >> stat[1];
-
-		if (stat[0] > 50 && stat[1] > 50)
-		{
-			break;
-		}
-		else
-		{
-			cout << "HP or MP is too low. Try again" << endl;
-		}
-	}
-
-	while (true)
-	{
-		cout << "Enter Attack and Defense: ";
-		cin >> stat[2] >> stat[3];
-		if (stat[2] > 50 && stat[3] > 50)
-		{
-			break;
-		}
-		else
-		{
-			cout << "Attack or Defense is too low. Try again" << endl;
-		}
-	}
-	cout << "\n";
-	cout << "===========================================" << endl;
-	cout << "    " << name << "'s Stats" << endl;
-	cout << "===========================================" << endl;
-	cout << "HP :" << stat[0] << "    " << "MP :" << stat[1] << endl;
-	cout << "Attack :" << stat[2] << "    " << "Defence :" << stat[3] << endl;
-	cout << "===========================================" << endl;
-
+	PrintGuid::PrintLogo();
+	name = PrintGuid::InputName();
+	PrintGuid::InputStats(stat);
+	PrintGuid::PrintStats(name, stat);
 
 #pragma endregion
+
 #pragma region STATE MANAGEMENT
 
 	//-------------STATE MANAGEMENT--------------------
 	while (!isGameStart)
 	{
-		cout << "\n";
-		cout << "\033[32m* You received " << HPPotion << " HP Potions and " << MPPotion <<" MP Potions." << endl;
-		cout << "===========================================" << endl;
-		cout << "< Character Upgrade >\n1. HP UP    2. MP UP    3. Attack x2\n4. Defense x2  5. Show Stats  0. Start Game" << endl;
-		cout << "===========================================\033[0m" << endl;
-		cout << "Choose: ";
-		cin >> inputNumber;
-		cout << "\n";
+		PrintGuid::PrintStatUpgradeMenu(HPPotion, MPPotion);
+		inputNumber = PrintGuid::InputNum();
 
 		switch (inputNumber)
 		{
 		case 1:
-			if(HPPotion > 0)
+			if (HPPotion > 0)
 			{
 				stat[0] += 20;
 				HPPotion--;
-				cout << "* HP increased by 20. (HP Potion used: " << HPPotion << " left)" << endl;
+				PrintGuid::PrintStatUpgradePlus("HP", 20);
+				PrintGuid::PrintItemAmount("HP Potion", HPPotion);
 			}
 			else
 			{
-				cout << "* HP Potion Empty" << endl;
+				PrintGuid::PrintItemEmpty("HP Potion");
 			}
 			break;
 		case 2:
@@ -117,32 +70,28 @@ int main()
 			{
 				stat[1] += 20;
 				MPPotion--;
-				cout << "* MP increased by 20. (MP Potion used: " << MPPotion << " left)" << endl;
+				PrintGuid::PrintStatUpgradePlus("MP", 20);
+				PrintGuid::PrintItemAmount("MP Potion", MPPotion);
 			}
 			else
 			{
-				cout << "* MP Potion Empty" << endl;
+				PrintGuid::PrintItemEmpty("MP Potion");
 			}
 			break;
 		case 3:
-			stat[3] *= 2;
-			cout << "* Attack increased by 2 mutiply" << endl;
+			stat[2] *= 2;
+			PrintGuid::PrintStatUpgradeMultiy("Attack", 2);
 			break;
 		case 4:
 			stat[3] *= 2;
-			cout << "* Defence increased by 2 mutiply" << endl;
+			PrintGuid::PrintStatUpgradeMultiy("Defence", 2);
 			break;
 		case 5:
-			cout << "\n";
-			cout << "===========================================" << endl;
-			cout << "    " << name << "'s Stats" << endl;
-			cout << "===========================================" << endl;
-			cout << "HP :" << stat[0] << "    " << "MP :" << stat[1] << endl;
-			cout << "Attack :" << stat[2] << "    " << "Defence :" << stat[3] << endl;
-			cout << "===========================================" << endl;
+			PrintGuid::PrintStats(name,stat);
 			break;
 		case 0:
 			isGameStart = true;
+			gameState = GameState::MainMenu;
 			cout << "Game Start" << endl;
 			break;
 		default:
@@ -153,13 +102,8 @@ int main()
 	Jobs job = Jobs::None;
 	int jobNum = 0;
 
-	cout << "< Job Selection >" << endl;
-	cout << name << ", choose your job!" << endl;
-	cout << "1. Warrior   2. Mage   3. Rogue   4. Archer" << endl;
-	cout << "===========================================" << endl;
-	cout << "Choose: ";
-	cin >> jobNum;
-	job = (Jobs)jobNum;
+	PrintGuid::PrintChooseJob(name);
+	job = (Jobs)PrintGuid::InputNum();
 
 	switch (job)
 	{
@@ -181,58 +125,107 @@ int main()
 	player->printPlayerStatus();
 
 
+
+	Monster* monster = new Monster();
+
 #pragma endregion
 
 
-	bool turn = true;
-
-	Monster* monster = new Monster();
-	cout << "Battle Start ! " << player->printName() << " VS " << monster->getName() << endl;
-
-	while (player->getHP() > 0 && monster->getHP() > 0)
+	while (isGameStart)
 	{
-		// Player
-		if (turn)
+		bool turn = true;
+
+		switch (gameState)
 		{
-			printAttack(monster->getName(), player->attack(monster));
-			turn = false;
+		case GameState::Battle:
+#pragma region Battle
+
+			PrintGuid::PrintBattleStart(player->printName(), monster->getName());
+
+			while (player->getHP() > 0 && monster->getHP() > 0)
+			{
+				// Player
+				if (turn)
+				{
+					PrintGuid::PrintAttack(monster->getName(), player->attack(monster));
+					turn = false;
+				}
+				// Monster
+				else
+				{
+					PrintGuid::PrintAttack(player->printName(), monster->attack(player));
+					turn = true;
+				}
+				cout << endl;
+				cout << "===========================================" << endl;
+				cout << endl;
+			}
+
+			if (player->getHP() > 0)
+			{
+				PrintGuid::PrintBattleWin();
+				PrintGuid::PrintItemGet(monster->getDropItemName(), 1);
+				Item dropItem = monster->getDropItem();
+				uint32_t target_id = dropItem.ID;
+
+				vector<Item>::iterator it = std::find_if(inventory.begin(), inventory.end(),
+					[target_id](const Item& item) {
+						return item.ID == target_id; // 여기서 CPU 수준의 비트 비교가 일어납니다.
+					});
+				if (it != inventory.end())
+				{//찾음
+					it->amount += dropItem.amount;
+				}
+				else
+				{//없음
+					inventory.push_back(dropItem);
+				}
+			}
+			else
+			{
+				PrintGuid::PrintBattleLose(player->printName());
+			}
+
+			gameState = GameState::MainMenu;
+
+#pragma endregion
+			break;
+		case GameState::MainMenu:
+#pragma region MainMenuasd
+			PrintGuid::PrintMainMenu();
+			inputNumber = PrintGuid::InputNum();
+
+			switch (inputNumber)
+			{
+			case 1:
+				cout << "Enter Dungeon" << endl;
+				gameState = GameState::Battle;
+				break;
+			case 2:
+				PrintGuid::PrintInventory(inventory);
+				break;
+			case 3:
+				gameState = GameState::PotionShop;
+				break;
+			case 0:
+				isGameStart = false;
+				gameState = GameState::Quit;
+				cout << "Game Quit.." << endl;
+				break;
+			}
+#pragma endregion
+			break;
+		case GameState::PotionShop:
+			PrintGuid::PrintPotionShop();
+
+			break;
+		default:
+			break;
 		}
-		// Monster
-		else
-		{
-			printAttack(player->printName(), monster->attack(player));
-			turn = true;
-		}
-		cout << endl;
-		cout << "===========================================" << endl;
+
 	}
 
-	if (player->getHP() > 0)
-	{
-		printWin(monster->getName(), monster->getDropItemName());
-	}
-	else
-	{
-		printLose(player->printName());
-	}
-
+	delete monster;
 	delete player;
 	return 0;
 }	
-
-
-void printAttack(string hitter, int damage) 
-{
-	cout << damage << "damage to " + hitter + "!" << endl;
-}
-
-void printWin(string monster, string itemName)
-{
-	cout << "★ Vitory!" << endl;
-	cout << "-> Got : " +itemName  << endl;
-	cout << "(Will be saved to inventory in the next STEP)" << endl;
-}
-void printLose(string loser)
-{
-	cout << " Lose!!!" + loser << endl;
-}

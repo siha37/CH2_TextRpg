@@ -140,7 +140,6 @@
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PrintGuid.cpp" />
     <ClCompile Include="Thief.cpp" />
-    <ClCompile Include="UserData.cpp" />
     <ClCompile Include="Warrior.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -150,9 +149,13 @@
     <ClInclude Include="pch.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PrintGuid.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="Sturct.h" />
     <ClInclude Include="Thief.h" />
-    <ClInclude Include="UserData.h" />
     <ClInclude Include="Warrior.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="CH2_TextRpg.rc" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

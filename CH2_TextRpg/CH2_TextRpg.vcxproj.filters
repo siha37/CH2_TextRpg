@@ -12,9 +12,6 @@
     <Filter Include="Source Files\99. Header">
       <UniqueIdentifier>{0660fa5c-d704-4ef7-b7da-1f39effbea56}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\1. UserData">
-      <UniqueIdentifier>{c3d1bcaa-ebc0-41a8-bc6d-d85d4cad2a48}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Source Files\0. Main">
       <UniqueIdentifier>{467b9fa8-b325-46c3-9fb9-1cc08a2c7326}</UniqueIdentifier>
     </Filter>
@@ -30,6 +27,9 @@
     <Filter Include="Source Files\3. Character\Monster">
       <UniqueIdentifier>{08ac67df-8463-40fd-93de-89e2e12a350f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\1. Data">
+      <UniqueIdentifier>{c3d1bcaa-ebc0-41a8-bc6d-d85d4cad2a48}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -37,12 +37,6 @@
     </ClCompile>
     <ClCompile Include="CH2_TextRpg.cpp">
       <Filter>Source Files\0. Main</Filter>
-    </ClCompile>
-    <ClCompile Include="PrintGuid.cpp">
-      <Filter>Source Files\2. Print</Filter>
-    </ClCompile>
-    <ClCompile Include="UserData.cpp">
-      <Filter>Source Files\1. UserData</Filter>
     </ClCompile>
     <ClCompile Include="Player.cpp">
       <Filter>Source Files\3. Character\Player</Filter>
@@ -62,16 +56,13 @@
     <ClCompile Include="Monster.cpp">
       <Filter>Source Files\3. Character\Monster</Filter>
     </ClCompile>
+    <ClCompile Include="PrintGuid.cpp">
+      <Filter>Source Files\2. Print</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
       <Filter>Source Files\99. Header</Filter>
-    </ClInclude>
-    <ClInclude Include="PrintGuid.h">
-      <Filter>Source Files\2. Print</Filter>
-    </ClInclude>
-    <ClInclude Include="UserData.h">
-      <Filter>Source Files\1. UserData</Filter>
     </ClInclude>
     <ClInclude Include="Enums.h">
       <Filter>Source Files\99. Header</Filter>
@@ -94,5 +85,17 @@
     <ClInclude Include="Monster.h">
       <Filter>Source Files\3. Character\Monster</Filter>
     </ClInclude>
+    <ClInclude Include="PrintGuid.h">
+      <Filter>Source Files\2. Print</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="Sturct.h">
+      <Filter>Source Files\99. Header</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="CH2_TextRpg.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
   </ItemGroup>
 </Project>

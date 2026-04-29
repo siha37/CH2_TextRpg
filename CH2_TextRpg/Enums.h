@@ -7,3 +7,13 @@ enum class Jobs {
 	Rogue,
 	Archer
 };
+
+enum class GameState
+{
+	Enter = 0,
+	Setting,
+	Battle,
+	MainMenu,
+	PotionShop,
+	Quit
+};

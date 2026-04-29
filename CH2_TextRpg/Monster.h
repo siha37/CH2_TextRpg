@@ -17,6 +17,7 @@ public:
 	int getPower();
 	int getDefence();
 	string getDropItemName();
+	Item getDropItem();
 
 	void setHP(int _hp);
 	void setMP(int _mp);
@@ -27,8 +28,6 @@ private:
 	int mp = 30;
 	int power = 20;
 	int defence = 10;
-	string dropItemName = "";
-	int dropItemPrice = 0;
-
+	Item dropItem = Item(1,"Slime Jelly",3,1);
 };
 

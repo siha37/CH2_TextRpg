@@ -9,8 +9,6 @@ Monster::Monster()
 	mp = 30;
 	power = 20;
 	defence = 10;
-	dropItemName = "Slime Jelly";
-	dropItemPrice = 0;
 }
 
 Monster::~Monster()
@@ -52,7 +50,12 @@ int Monster::getDefence()
 
 string Monster::getDropItemName()
 {
-	return dropItemName;
+	return dropItem.name;
+}
+
+Item Monster::getDropItem()
+{
+	return dropItem;
 }
 
 void Monster::setHP(int _hp)
@@ -64,3 +67,5 @@ void Monster::setMP(int _mp)
 {
 	mp = _mp;
 }
+
+
