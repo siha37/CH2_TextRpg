@@ -8,6 +8,7 @@
 #include "AlchemyWorkshop.h"
 #include "PrintGuid.h"
 #include "InventoryManager.h"
+#include "Room.h"
 
 void SetPotion(int count, int* p_HPPotion, int* p_MPPotion)
 {
@@ -15,6 +16,7 @@ void SetPotion(int count, int* p_HPPotion, int* p_MPPotion)
 	*p_HPPotion = count;
 	*p_MPPotion = count;
 }
+
 
 
 int main()
@@ -41,6 +43,13 @@ int main()
 	Player* player = nullptr;
 
 	GameState gameState = GameState::Enter;
+
+
+	vector<Room> Rooms;
+	Rooms.push_back(Room(0, Monster("Slime", 30, 15, 15, 10)));
+	Rooms.push_back(Room(1, Monster("Goblin", 50, 25, 25, 15)));
+	Rooms.push_back(Room(2, Monster("Orc", 80, 35, 35, 20)));
+	Rooms.push_back(Room(3, Monster("Boss Dragon", 200, 60, 60, 20)));
 
 #pragma region START LINE
 
@@ -148,19 +157,51 @@ int main()
 #pragma endregion
 
 
+	string itemname = "";
+	int RoomNum = -1;
 	while (isGameStart)
 	{
-		string itemname ="";
 		switch (gameState)
 		{
 		case GameState::Battle:
 #pragma region Battle
+
+			if (monster == nullptr)
+			{
+				while(true)
+				{
+					PrintGuid::PrintBattleMap(Rooms);
+					inputNumber = PrintGuid::InputNum();
+
+					// 인덱스 검수
+					if (inputNumber < Rooms.size() || inputNumber >= 0)
+					{
+						//전 단계 클리어 안함
+						if (inputNumber > 0 && !Rooms[inputNumber - 1].GetClear())
+						{
+							cout << "Not Open" << endl;
+						}
+						else
+						{
+							cout << "Enter" << endl;
+							RoomNum = inputNumber;
+							monster = new Monster(Rooms[inputNumber].GetMonster());
+							break;
+						}
+					}
+				}
+
+				PrintGuid::PrintBattleStart(player->printName(), monster->getName());
+			}
+
+
 			PrintGuid::PrintSelectBattleMenu();
 			inputNumber = PrintGuid::InputNum();
 
 			switch (inputNumber)
 			{
 			case 1:
+
 
 				if (player->getHP() > 0 && monster->getHP() > 0)
 				{
@@ -186,13 +227,18 @@ int main()
 					inventory.InputItem(dropItem);
 
 					player->setExp(monster->getRewardExp());
+
 					delete(monster);
+					monster = nullptr;
+
+					Rooms[RoomNum].SetClear(true);
 					gameState = GameState::MainMenu;
 				}
 				else if(player->getHP() <= 0)
 				{
 					PrintGuid::PrintBattleLose(player->printName());
 					delete(monster);
+					monster = nullptr;
 					gameState = GameState::MainMenu;
 				}
 
@@ -209,6 +255,7 @@ int main()
 					{
 						uint32_t id = itemid->second;
 						inventory.UseItem(itemid->second,1);
+						inventory.InputItem(Item(102, "Bottle", 2, 1, false));
 						int amount = 50;
 						if (id == 100)
 						{
@@ -245,16 +292,6 @@ int main()
 				cout << "Enter Dungeon" << endl;
 				gameState = GameState::Battle;
 
-				if (rand() % 2 == 1)
-				{
-					monster = new Monster("goblin", 100, 30, 40, 30);
-				}
-				else
-				{
-					monster = new Monster();
-				}
-				PrintGuid::PrintBattleStart(player->printName(), monster->getName());
-
 				break;
 			case 2:
 				inventory.PrintAllItems();
@@ -273,9 +310,12 @@ int main()
 		case GameState::PotionShop:
 #pragma region PotionShop
 
+			inventory.DispensePotion("HPPotion");
+
 			PrintGuid::PrintPotionShop();
 			inputNumber = PrintGuid::InputNum();
 			
+
 			switch (inputNumber)
 			{
 			case 1:

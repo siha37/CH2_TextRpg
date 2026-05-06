@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "PrintGuid.h"
+#include "Room.h"
 
 void PrintGuid::PrintLogo()
 {
@@ -116,6 +117,48 @@ void PrintGuid::PrintSelectBattleMenu()
 	cout << "\n\n=== Battle Menu ===" << endl;
 	cout << "1. Attack" << endl;
 	cout << "2. Use Item" << endl;
+}
+
+void PrintGuid::PrintBattleMap(vector<Room> rooms)
+{
+	cout << "[ Dungeon Floor 1 ]" << endl;
+	bool isAllClear = true;
+
+
+
+	for (int i = 0;i < rooms.size()-1;i++)
+	{
+		Room room = rooms[i];
+		Monster& monster = room.GetMonster();
+		string result = room.GetClear() ? "Clear" : "Unknown";
+
+		cout << "Room " << room.GetId() << ":    " << monster.getName();
+		cout << "       (HP " << monster.getHP() << ",  Attack " << monster.getPower() << ")";
+		cout << "   -> " + result << endl;
+
+		if (!room.GetClear())
+		{
+			isAllClear = false;
+			break;
+		}
+	}
+	if (isAllClear)
+	{
+		Room room = rooms[rooms.size()-1];
+		Monster& monster = room.GetMonster();
+		string result = room.GetClear() ? "Clear" : "Unknown";
+
+		cout << "Boss Room Unlocked" << endl;
+		cout << monster.getName() << "appears!";
+		cout << "       (HP " << monster.getHP() << ",  Attack " << monster.getPower() << ")";
+		cout << "   -> " + result << endl;
+
+		if (room.GetClear())
+		{
+			cout << "Dragon defeated!\n== = GAME CLEAR!== = " << endl;
+		}
+	}
+
 }
 
 map<int, uint32_t> PrintGuid::PrintUseAbleInventryList(vector<Item> items)

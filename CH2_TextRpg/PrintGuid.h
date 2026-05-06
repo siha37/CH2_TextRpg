@@ -1,4 +1,6 @@
 #pragma once
+
+class Room;
 static class PrintGuid
 {
 public:
@@ -20,6 +22,7 @@ public:
 	static void PrintItemGet(string ItemName, int amount);
 	static void PrintPotionShop();
 	static void PrintSelectBattleMenu();
+	static void PrintBattleMap(vector<Room> rooms);
 	static map<int, uint32_t> PrintUseAbleInventryList(vector<Item> items);
 
 	static string InputName();

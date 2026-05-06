@@ -139,14 +139,53 @@ public:
 		sort(inventory, inventory + size_, compareByPrice);
 	}
 
-	T& GetInven() 
+	T* GetInven() 
 	{
 		return inventory;
 	}
+
+	void DispensePotion(string name)
+	{
+		auto stock = potionStock_.find(name);
+		if (stock != potionStock_.end())
+		{
+			if (stock->second > 0)
+			{
+				cout << name << " stock: " << stock->second << endl;
+				for (stock->second;stock->second > 0;stock->second--)
+				{
+					cout << "-> Dispense" << name << "(stock: " << stock->second - 1 << ")" << endl;
+				}
+				InputItem(Item(100, "HPPotion", 50, 1, true));
+				ReturnPotion(name,&(stock->second));
+			}
+			else
+			{
+
+			}
+		}
+	}
+
+	void ReturnPotion(string name,int* stock)
+	{
+		int amount = GetAmount(102);
+		for (amount;amount > 0;amount--)
+		{
+			if (*stock >= 3)
+			{
+				break;
+			}
+			cout << "Return empty bottle  (stock : " << *stock+1 << ")" << endl;
+			(*stock)++;
+			UseItem(102, 1);
+		}
+	}
+
 
 private:
 	T* inventory;
 	int capacity_;
 	int size_;
+	map<string, int> potionStock_ = { {"HPPotion",3} };
 };
 

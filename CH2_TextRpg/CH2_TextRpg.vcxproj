@@ -143,6 +143,7 @@
     </ClCompile>
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PrintGuid.cpp" />
+    <ClCompile Include="Room.cpp" />
     <ClCompile Include="Thief.cpp" />
     <ClCompile Include="Warrior.cpp" />
   </ItemGroup>
@@ -155,6 +156,7 @@
     <ClInclude Include="Player.h" />
     <ClInclude Include="PrintGuid.h" />
     <ClInclude Include="resource.h" />
+    <ClInclude Include="Room.h" />
     <ClInclude Include="Sturct.h" />
     <ClInclude Include="Thief.h" />
     <ClInclude Include="Warrior.h" />

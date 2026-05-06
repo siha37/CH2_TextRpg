@@ -42,3 +42,4 @@ struct PotionRecipe {
 	string result;
 	vector<Material> materials;
 };
+
