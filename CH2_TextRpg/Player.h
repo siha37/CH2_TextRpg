@@ -6,11 +6,11 @@ class Player
 {
 public:
 	Player(string _name, int _hp, int _mp, int _power, int _defence) 
-		:name(_name),hp(_hp),mp(_mp),power(_power),defence(_defence){ }
+		:name(_name),hp(_hp),mp(_mp),power(_power),defence(_defence),maxhp(_hp),maxmp(_mp){ }
 	virtual ~Player() {}
 
 
-	virtual int attack(Monster* monster);
+	virtual int attack(Monster* monster)=0;
 
 
 	void printPlayerStatus();
@@ -25,6 +25,7 @@ public:
 	void setLevel(int _level);
 	void setHP(int _hp);
 	void setMP(int _mp);
+	void setExp(int amount);
 
 protected:
 	const int pStat = 30;
@@ -32,9 +33,14 @@ protected:
 	Jobs job = Jobs::None;
 	int level=0;
 	int hp = 0;
+	int maxhp =0;
 	int mp = 0;
+	int maxmp = 0;
 	int power = 0;
 	int defence = 0;
+
+	int exp = 0;
+	int maxExp = 100;
 
 	string JobToString();
 

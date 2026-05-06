@@ -7,6 +7,14 @@
 #include "Monster.h"
 #include "AlchemyWorkshop.h"
 #include "PrintGuid.h"
+#include "InventoryManager.h"
+
+void SetPotion(int count, int* p_HPPotion, int* p_MPPotion)
+{
+	// 포인터를 사용하지 않으면 주소값이 아닌 값의 복사만 이뤄져 함수 내 지역변수의 수치만 변경하고 제거된다.
+	*p_HPPotion = count;
+	*p_MPPotion = count;
+}
 
 
 int main()
@@ -15,6 +23,7 @@ int main()
 
 	//UserData
 	string name;
+	//HP , MP , ATTACK , DEFENCE
 	int stat[SIZE] = { 0 };
 
 	//Input
@@ -24,8 +33,8 @@ int main()
 	bool isGameStart = false;
 
 	//Item
-	int HPPotion = 5, MPPotion = 5;
-	vector<Item> inventory;
+	int HPPotion = 0, MPPotion = 0;
+	InventoryManager<Item> inventory = InventoryManager<Item>();
 	AlchemyWorkshop potionShop;
 
 	//Player
@@ -46,6 +55,12 @@ int main()
 
 #pragma region STATE MANAGEMENT
 
+	SetPotion(5, &HPPotion, &MPPotion);
+	Item hpPotion = Item(100, "HPPotion", 50, HPPotion,true);
+	Item mpPotion = Item(101, "MPPotion", 50, MPPotion, true);
+	inventory.InputItem(hpPotion);
+	inventory.InputItem(mpPotion);
+
 	//-------------STATE MANAGEMENT--------------------
 	while (!isGameStart)
 	{
@@ -55,12 +70,12 @@ int main()
 		switch (inputNumber)
 		{
 		case 1:
-			if (HPPotion > 0)
+			if (inventory.GetAmount(100) > 0)
 			{
 				stat[0] += 20;
-				HPPotion--;
+				inventory.UseItem(100, 1);
 				PrintGuid::PrintStatUpgradePlus("HP", 20);
-				PrintGuid::PrintItemAmount("HP Potion", HPPotion);
+				PrintGuid::PrintItemAmount("HP Potion", inventory.GetAmount(100));
 			}
 			else
 			{
@@ -68,12 +83,12 @@ int main()
 			}
 			break;
 		case 2:
-			if (MPPotion > 0)
+			if (inventory.GetAmount(101) > 0)
 			{
 				stat[1] += 20;
-				MPPotion--;
+				inventory.UseItem(101,1);
 				PrintGuid::PrintStatUpgradePlus("MP", 20);
-				PrintGuid::PrintItemAmount("MP Potion", MPPotion);
+				PrintGuid::PrintItemAmount("MP Potion", inventory.GetAmount(101));
 			}
 			else
 			{
@@ -128,72 +143,99 @@ int main()
 
 
 
-	Monster* monster = new Monster();
+	Monster* monster = nullptr;
 
 #pragma endregion
 
 
 	while (isGameStart)
 	{
-		bool turn = true;
 		string itemname ="";
 		switch (gameState)
 		{
 		case GameState::Battle:
 #pragma region Battle
+			PrintGuid::PrintSelectBattleMenu();
+			inputNumber = PrintGuid::InputNum();
 
-			PrintGuid::PrintBattleStart(player->printName(), monster->getName());
-
-			while (player->getHP() > 0 && monster->getHP() > 0)
+			switch (inputNumber)
 			{
-				// Player
-				if (turn)
+			case 1:
+
+				if (player->getHP() > 0 && monster->getHP() > 0)
 				{
+					cout << endl;
+					cout << "===========================================" << endl;
+					cout << endl;
 					PrintGuid::PrintAttack(monster->getName(), player->attack(monster));
-					turn = false;
-				}
-				// Monster
-				else
-				{
+					cout << endl;
+					cout << "===========================================" << endl;
+					cout << endl;
 					PrintGuid::PrintAttack(player->printName(), monster->attack(player));
-					turn = true;
+					cout << endl;
+					cout << "===========================================" << endl;
+					cout << endl;
 				}
-				cout << endl;
-				cout << "===========================================" << endl;
-				cout << endl;
-			}
 
-			if (player->getHP() > 0)
-			{
-				PrintGuid::PrintBattleWin();
-				PrintGuid::PrintItemGet(monster->getDropItemName(), 1);
-				Item dropItem = monster->getDropItem();
-				uint32_t target_id = dropItem.ID;
+				if (monster->getHP() <= 0)
+				{
+					PrintGuid::PrintBattleWin();
+					PrintGuid::PrintItemGet(monster->getDropItemName(), 1);
+					Item dropItem = monster->getDropItem();
+					
+					inventory.InputItem(dropItem);
 
-				vector<Item>::iterator it = std::find_if(inventory.begin(), inventory.end(),
-					[target_id](const Item& item) {
-						return item.ID == target_id; // 여기서 CPU 수준의 비트 비교가 일어납니다.
-					});
-				if (it != inventory.end())
-				{//찾음
-					it->amount += dropItem.amount;
+					player->setExp(monster->getRewardExp());
+					delete(monster);
+					gameState = GameState::MainMenu;
 				}
-				else
-				{//없음
-					inventory.push_back(dropItem);
+				else if(player->getHP() <= 0)
+				{
+					PrintGuid::PrintBattleLose(player->printName());
+					delete(monster);
+					gameState = GameState::MainMenu;
 				}
-			}
-			else
-			{
-				PrintGuid::PrintBattleLose(player->printName());
-			}
 
-			gameState = GameState::MainMenu;
+				break;
 
+			case 2:
+
+				map<int, uint32_t> listNumMap = PrintGuid::PrintUseAbleInventryList(inventory.GetUseableItems());
+				if (listNumMap.size() != 0)
+				{
+					inputNumber = PrintGuid::InputNum();
+					auto itemid = listNumMap.find(inputNumber);
+					if (itemid != listNumMap.end())
+					{
+						uint32_t id = itemid->second;
+						inventory.UseItem(itemid->second,1);
+						int amount = 50;
+						if (id == 100)
+						{
+							amount = 50;
+							int beforeAmount = player->getHP();
+							player->setHP(player->getHP() + amount);
+							PrintGuid::PrintStatUpgradePlus("HP", amount, beforeAmount, player->getHP());
+							PrintGuid::PrintItemAmount("HP Potion", inventory.GetAmount(id));
+						}
+						else if(id == 101)
+						{
+							amount = 50;
+							int beforeAmount = player->getMP();
+							player->setMP(player->getMP() + amount);
+							PrintGuid::PrintStatUpgradePlus("MP", amount, beforeAmount, player->getMP());
+							PrintGuid::PrintItemAmount("MP Potion", inventory.GetAmount(id));
+						}
+					}
+				}
+
+				break;
+			}
+			
 #pragma endregion
 			break;
 		case GameState::MainMenu:
-#pragma region MainMenuasd
+#pragma region MainMenu
 			PrintGuid::PrintMainMenu();
 			inputNumber = PrintGuid::InputNum();
 
@@ -202,9 +244,20 @@ int main()
 			case 1:
 				cout << "Enter Dungeon" << endl;
 				gameState = GameState::Battle;
+
+				if (rand() % 2 == 1)
+				{
+					monster = new Monster("goblin", 100, 30, 40, 30);
+				}
+				else
+				{
+					monster = new Monster();
+				}
+				PrintGuid::PrintBattleStart(player->printName(), monster->getName());
+
 				break;
 			case 2:
-				PrintGuid::PrintInventory(inventory);
+				inventory.PrintAllItems();
 				break;
 			case 3:
 				gameState = GameState::PotionShop;
@@ -238,7 +291,7 @@ int main()
 				cin >> itemname;
 				potionShop.FindRecipeByMaterialName(itemname);
 				break;
-			case 4:
+			case 0:
 				gameState = GameState::MainMenu;
 				break;
 			}
@@ -253,7 +306,6 @@ int main()
 
 	}
 
-	delete monster;
 	delete player;
 	return 0;
 }	

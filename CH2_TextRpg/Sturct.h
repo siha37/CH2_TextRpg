@@ -14,15 +14,18 @@ struct Material
 };
 
 struct Item {
-	Item(uint32_t id,string name,int price,int amount) {
+	Item() : ID(0), name(""), amount(0), useable(false),price(0) {}
+	Item(uint32_t id,string name,int price,int amount,bool useable) {
 		ID = id;
 		this->name = name;
 		this->price = price;
 		this->amount = amount;
+		this->useable = useable;
 	}
 
 	string name;
 	uint32_t ID = 0;
+	bool useable = false;
 	int price;
 	int amount = 0;
 	void PrintInfo() const {

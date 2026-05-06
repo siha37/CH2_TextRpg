@@ -133,7 +133,9 @@
     <ClCompile Include="Archer.cpp" />
     <ClCompile Include="CH2_TextRpg.cpp" />
     <ClInclude Include="AlchemyWorkshop.h" />
+    <ClInclude Include="CH2_TextRpg.h" />
     <ClInclude Include="Enums.h" />
+    <ClCompile Include="InventoryManager.cpp" />
     <ClCompile Include="Magician.cpp" />
     <ClCompile Include="Monster.cpp" />
     <ClCompile Include="pch.cpp">
@@ -146,6 +148,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Archer.h" />
+    <ClInclude Include="InventoryManager.h" />
     <ClInclude Include="Magician.h" />
     <ClInclude Include="Monster.h" />
     <ClInclude Include="pch.h" />

@@ -1,20 +1,12 @@
 #include "pch.h"
 #include "Player.h"
 
-int Player::attack(Monster* monster)
-{
-	if (monster == nullptr)
-		return 0;
-	int damage = power - monster->getDefence();
-	damage = damage <= 0 ? 1 : damage;
-	monster->setHP(monster->getHP() - damage);
-	return damage;
-}
+
 
 void Player::printPlayerStatus()
 {
 	cout << "===========================================" << endl;
-	cout << "Name: " << name << " | Job: " << JobToString() << " | Lv: " << level << endl;
+	cout << "Name: " << name << " | Job: " << JobToString() << " | Lv: " << level << "(" << exp << "/" << maxExp << ")" << endl;
 	cout << "Hp: " << hp << " | Mp: " << mp << " | Attack: " << power<<" | Defense: " << defence << endl;
 	cout << "===========================================" << endl;
 }
@@ -56,12 +48,24 @@ void Player::setLevel(int _level)
 
 void Player::setHP(int _hp)
 {
-	hp = _hp;
+	hp = _hp > maxhp ? maxhp : _hp;
 }
 
 void Player::setMP(int _mp)
 {
-	mp = _mp;
+	mp = _mp > maxmp ? maxmp : _mp;
+}
+
+
+void Player::setExp(int amount)
+{
+	exp += amount;
+	if (exp >= maxExp)
+	{
+		exp = exp - maxExp;
+		maxExp += 100;
+		setLevel(level + 1);
+	}
 }
 
 

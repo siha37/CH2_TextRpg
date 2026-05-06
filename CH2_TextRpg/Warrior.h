@@ -9,6 +9,7 @@ public:
 		job = Jobs::Warrior;
 		cout << "*You became a Warrior! (HP + " << pStat << ")" << endl;
 		hp += pStat;
+		maxhp += pStat;
 	}
 
 	virtual int attack(Monster* monster) override;

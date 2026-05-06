@@ -6,6 +6,7 @@ class Monster
 {
 public:
 	Monster();
+	Monster(string name, int hp, int mp, int power, int defence);
 	~Monster();
 
 	int attack(Player* player);
@@ -18,6 +19,7 @@ public:
 	int getDefence();
 	string getDropItemName();
 	Item getDropItem();
+	int getRewardExp();
 
 	void setHP(int _hp);
 	void setMP(int _mp);
@@ -28,6 +30,7 @@ private:
 	int mp = 30;
 	int power = 20;
 	int defence = 10;
-	Item dropItem = Item(1,"Slime Jelly",3,1);
+	int exp = 30;
+	Item dropItem = Item(1,"Slime Jelly",3,1,false);
 };
 

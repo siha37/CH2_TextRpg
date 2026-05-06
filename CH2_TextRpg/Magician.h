@@ -9,6 +9,7 @@ public:
 		job = Jobs::Mage;
 		cout << "*You became a Magician! (MP + "<< pStat <<")" << endl;
 		mp += pStat;
+		maxmp += pStat;
 	}
 
 	virtual int attack(Monster* monster) override;

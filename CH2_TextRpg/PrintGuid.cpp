@@ -19,6 +19,18 @@ void PrintGuid::PrintStats(string name,int* stat)
 	cout << "===========================================" << endl;
 }
 
+void PrintGuid::PrintStats(string name, int hp, int mp, int power, int defence, int level)
+{
+	cout << "\n";
+	cout << "===========================================" << endl;
+	cout << "    " << name << "'s Stats" << endl;
+	cout << "===========================================" << endl;
+	cout << "LEVEL :" << level << "    " << endl;
+	cout << "HP :" << hp << "    " << "MP :" << mp << endl;
+	cout << "Attack :" << power << "    " << "Defence :" << defence << endl;
+	cout << "===========================================" << endl;
+}
+
 void PrintGuid::PrintBattleStart(string player_name,string monster_name)
 {
 	cout << "\033[31mBattle Start ! " << player_name << " VS " << monster_name <<"\033[0m" << endl;
@@ -62,6 +74,11 @@ void PrintGuid::PrintStatUpgradePlus(string stat_name, int amount)
 	cout << "* " + stat_name + " increased by " << amount << "." << endl;
 }
 
+void PrintGuid::PrintStatUpgradePlus(string stat_name, int amount, int beforeAmount,int afterAmount)
+{
+	cout << "* " + stat_name + " increased by " << amount << "("<<beforeAmount<<"->"<< afterAmount<<")" << endl;
+}
+
 void PrintGuid::PrintStatUpgradeMultiy(string stat_name, int amount)
 {
 	cout << "* " + stat_name + " increased by " << amount << "mutiply." << endl;
@@ -83,16 +100,6 @@ void PrintGuid::PrintItemGet(string ItemName, int amount)
 	cout << "Saved to inventory" << endl;
 }
 
-void PrintGuid::PrintInventory(vector<Item> inventory)
-{
-	cout << "Inventory (" << inventory.size() << ")" << endl << endl;
-	int i=1;
-	for (Item item : inventory)
-	{
-		cout << i++ << ". " << item.name << "  x" << item.amount << "  (" << item.price << "G)" << endl;
-	}
-}
-
 void PrintGuid::PrintPotionShop()
 {
 	cout << "\n\n=== Potion Shop ===" << endl;
@@ -102,6 +109,32 @@ void PrintGuid::PrintPotionShop()
 	cout << "0. Go back" << endl;
 
 
+}
+
+void PrintGuid::PrintSelectBattleMenu()
+{
+	cout << "\n\n=== Battle Menu ===" << endl;
+	cout << "1. Attack" << endl;
+	cout << "2. Use Item" << endl;
+}
+
+map<int, uint32_t> PrintGuid::PrintUseAbleInventryList(vector<Item> items)
+{
+	map<int, uint32_t> itemmap;
+
+	if (items.size() == 0)
+	{
+		cout << "Inventory Null";
+		return itemmap;
+	}
+	cout << "\nINVENTORY\n";
+	
+	for (int i = 0;i < items.size();i++)
+	{
+		cout << i << ". " << items[i].name << "  x" << items[i].amount << "(" << items[i].price << "G)" << endl;
+		itemmap.insert(make_pair(i, items[i].ID));
+	}
+	return itemmap;
 }
 
 

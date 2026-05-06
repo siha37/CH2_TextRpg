@@ -27,7 +27,7 @@
     <Filter Include="Source Files\3. Character\Monster">
       <UniqueIdentifier>{08ac67df-8463-40fd-93de-89e2e12a350f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\1. Data">
+    <Filter Include="Source Files\1. Item">
       <UniqueIdentifier>{c3d1bcaa-ebc0-41a8-bc6d-d85d4cad2a48}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -59,8 +59,11 @@
     <ClCompile Include="PrintGuid.cpp">
       <Filter>Source Files\2. Print</Filter>
     </ClCompile>
+    <ClCompile Include="InventoryManager.cpp">
+      <Filter>Source Files\1. Item</Filter>
+    </ClCompile>
     <ClCompile Include="AlchemyWorkshop.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\1. Item</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -95,8 +98,12 @@
     <ClInclude Include="Sturct.h">
       <Filter>Source Files\99. Header</Filter>
     </ClInclude>
+    <ClInclude Include="CH2_TextRpg.h" />
+    <ClInclude Include="InventoryManager.h">
+      <Filter>Source Files\1. Item</Filter>
+    </ClInclude>
     <ClInclude Include="AlchemyWorkshop.h">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\1. Item</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
