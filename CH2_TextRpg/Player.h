@@ -24,8 +24,11 @@ public:
 
 	void setLevel(int _level);
 	void setHP(int _hp);
+	void setMaxHP(int _max);
+	void setMaxMP(int _max);
 	void setMP(int _mp);
 	void setExp(int amount);
+	void addPower(int _power);
 
 protected:
 	const int pStat = 30;
